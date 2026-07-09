@@ -6,7 +6,11 @@ jobs:
   test_job:
     runs-on: ubuntu-latest
     steps:
-      - run: |
+        - uses: actions/checkout@v3
+        - name: run python script
+          run: |
             echo "🎉 Hello world"
             echo "This is a test"
+            pip install -r requirements.txt
+            python testCI.py
 
